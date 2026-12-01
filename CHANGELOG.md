@@ -4,6 +4,39 @@ All notable changes to `phil/certificates-bundle` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.2-alpha - 2026-12-01
+
+### Changed
+
+- Requires `symfony/serializer`, `symfony/property-access` and `symfony/property-info` 8.2: the pages read their query
+  string with `#[MapQueryString]`, and need the Serializer of FrameworkBundle, on whenever `symfony/serializer` is
+  installed.
+
+### Fixed
+
+- The page of a course's certificates read `?page=` into `PageQuery` with `#[MapQueryString]` and
+  `skip_invalid_attributes`: a value that is not a whole number (`?page=abc`, `?page[]=2`) shows the first page instead
+  of answering 400, a page below 1 the first, and a page above 100 000 the 100 000th, so that the offset of the query
+  stays bounded. A page past the last still shows the last.
+- The labels that follow a count (`course.validity`, `course.certificates`) are ICU messages of the catalogue
+  `phil_certificates+intl-icu`, given `{count}`: a count of 0 no longer makes the translator throw an
+  `InvalidArgumentException`, which answered 500, and French puts 0 and a fraction in the singular, as its plural rules
+  ask. A number is printed in the format of the locale (`1,000,000`, `1 000 000`). An application that overrides one of
+  these keys moves it to its own `phil_certificates+intl-icu` catalogue, in ICU MessageFormat.
+
+### Security
+
+- Requires `phil/open-badges` 0.4.1-alpha, which no longer accepts the vulnerable versions of its own dependencies;
+  earlier versions are no longer accepted.
+- Requires `phil/open-badges-bundle` 0.1.6-alpha, which reads the profile of an issuer only over HTTPS, after its
+  redirects, and requires `twig/twig` 3.31.1 or later, and no longer accepts the vulnerable versions of its own
+  dependencies; earlier versions are no longer accepted.
+- Requires `phil/paged-media` 0.1.2-alpha, which puts a timeout on its calls to the vault, and no longer accepts the
+  vulnerable versions of its own dependencies; earlier versions are no longer accepted.
+- Requires `phil/paged-media-bundle` 0.1.2-alpha, which writes a job unreadable by the other users of the machine from
+  its first byte, and no longer accepts the vulnerable versions of its own dependencies; earlier versions are no longer
+  accepted.
+
 ## 0.3.1-alpha - 2026-11-25
 
 ### Security
