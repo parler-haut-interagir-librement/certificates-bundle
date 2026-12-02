@@ -4,6 +4,14 @@ All notable changes to `phil/certificates-bundle` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.3-alpha - 2026-12-02
+
+### Fixed
+
+- Each plural of the catalogue `phil_certificates+intl-icu` (`course.validity`, `course.certificates`) names the
+  category `one` beside its exact `=1`, as the plural rules of English and French ask for whole numbers and as a
+  translation tool looks for; the text of `=1` stays, and `one` takes the singular.
+
 ## 0.3.2-alpha - 2026-12-01
 
 ### Changed
