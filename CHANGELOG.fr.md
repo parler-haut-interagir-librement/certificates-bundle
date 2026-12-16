@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1a3362ac353e7a92ebb21422b5fe43d8940970cc106c38f9565a2ed8a3d8ef40 -->
+<!-- phil-dev source-sha256=215a4be5aec75a5d24603088888463b88c9c6c991aae96be5dac2535a3a4bfc6 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,7 +7,34 @@ Tous les changements notables de `phil/certificates-bundle` sont consignés dans
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.5-alpha - 2026-12-16
+
+### Sécurité
+
+- La page d'un certificat au registre public ne montre plus le code d'un certificat non affiché qu'il renouvelle ou qui
+  le renouvelle : le code est ce qui donne accès à un certificat, et il paraissait sur la page de l'autre. La page
+  montre le certificat qu'il renouvelle, et celui qui le renouvelle, seulement quand celui-ci est affiché ; le gabarit
+  les reçoit en `renews` et `renewal`, et ne lit plus `certificate.renews`.
+- Exige `symfony/http-foundation`, `symfony/http-kernel`, `symfony/routing` et `symfony/serializer` en 8.2.2 : les
+  versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont plus
+  acceptées. Les avis corrigés : `symfony/http-foundation` `CVE-2026-149603` (élevé), `CVE-2026-149628` (élevé),
+  `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`, `CVE-2026-151222` et
+  `CVE-2026-150267` ; `symfony/http-kernel` `CVE-2026-149617` (élevé), `CVE-2026-149618`, `CVE-2026-149623`,
+  `CVE-2026-149630`, `CVE-2026-149636`, `CVE-2026-149646`, `CVE-2026-150097` et `CVE-2026-151743` ; `symfony/routing`
+  `CVE-2026-149619`, `CVE-2026-149620` et `CVE-2026-149621` ; `symfony/serializer` `CVE-2026-149609` (élevé),
+  `CVE-2026-149611` (élevé), `CVE-2026-149613` (élevé), `CVE-2026-149614` (élevé), `CVE-2026-151725` (élevé),
+  `CVE-2026-149615` et `CVE-2026-149636`.
+- Exige `phil/open-badges` 0.5.2-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/open-badges-bundle` 0.1.9-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/paged-media` 0.2.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/paged-media-bundle` 0.2.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/qr-code` 0.1.3-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus acceptées.
+
+## 0.3.4-alpha - 2026-12-08
 
 ### Sécurité
 
