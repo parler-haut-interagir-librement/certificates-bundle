@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=49b747d594760eca319901b9c7eefb06eb649395c0592048694d598b8604f1b6 -->
+<!-- phil-dev source-sha256=d964ddb227123f75255fd5e8337e2057f66ffd7b96c3ecd49f258dfba081d3db -->
 # phil/certificates-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/certificates-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/certificates-bundle)
 
 **Des certificats de réussite qu'une application Symfony décerne, imprime et laisse vérifier par n'importe qui : des
 formations et leurs critères de réussite, un PDF avec un code QR et l'attestation signée à l'intérieur, un registre
@@ -94,7 +96,7 @@ tout vérificateur de Verifiable Credentials 2.0 qui lit VC-JWT ou `eddsa-rdfc-2
 
 ## Prérequis
 
-PHP 8.5 ou plus récent avec `intl` et `sodium`, Symfony 8.2 ou plus récent, et `phil/open-badges-bundle` et
+PHP 8.5 ou plus récent avec `intl` et `sodium`, Symfony 8.2.2 ou plus récent, et `phil/open-badges-bundle` et
 `phil/paged-media-bundle` enregistrés. L'intégration de l'attestation dans le PDF exige Gotenberg; le registre exige
 TwigBundle; le stockage fourni exige DoctrineBundle; les commandes exigent le composant Console; le verrou de l'indice
 d'état exige `symfony/lock`.

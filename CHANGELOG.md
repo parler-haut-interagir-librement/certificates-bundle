@@ -6,6 +6,14 @@ All notable changes to `phil/certificates-bundle` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.6-alpha - 2026-12-18
+
+### Security
+
+- Requires `phil/open-badges` 0.6.0-alpha, its latest security release; earlier versions are no longer accepted.
+- Requires `phil/open-badges-bundle` 0.1.10-alpha, its latest security release; earlier versions are no longer accepted.
+- Requires `phil/paged-media-bundle` 0.3.0-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.3.5-alpha - 2026-12-16
 
 ### Security

@@ -1,5 +1,7 @@
 # phil/certificates-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/certificates-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/certificates-bundle)
+
 **Certificates of completion a Symfony application awards, prints and lets anyone verify: courses and their pass
 criteria, a PDF with a QR code and the signed credential inside, a public register, revocation, expiry reminders,
 recertification and credits of continuing education.**
@@ -91,7 +93,7 @@ deployed issuer; see [Validation](doc/validation.md).
 
 ## Requirements
 
-PHP 8.5 or later with `intl` and `sodium`, Symfony 8.2 or later, `phil/open-badges-bundle` and
+PHP 8.5 or later with `intl` and `sodium`, Symfony 8.2.2 or later, `phil/open-badges-bundle` and
 `phil/paged-media-bundle` registered. Embedding the credential in the PDF needs Gotenberg; the register needs
 TwigBundle; the bundled storage needs DoctrineBundle; the commands need the Console component; the lock of the
 status index needs `symfony/lock`.
