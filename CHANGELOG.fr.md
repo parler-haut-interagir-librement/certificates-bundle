@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=deaa06b1c8439072046f8304fab79abe384552e3359588284c652a3d32c5d5b7 -->
+<!-- phil-dev source-sha256=d5137442f1076be7504741fbc9c338a0b44f2c25a7c80db3522969f62f113c1e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `phil/certificates-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.7-alpha - 2026-12-22
+
+### Modifié
+
+- Un test tient la page du registre à son nombre de requêtes, afin qu'aucune requête ne s'ajoute pour chaque ligne.
+  Les dépendances de développement prennent `phil/dev-tools`, dont `QueryBudget` les compte.
+
+### Corrigé
+
+- La formation continue accumulée jusqu'à maintenant est comptée à la seconde près autour d'un changement d'heure, quand
+  l'horloge est dans un fuseau qui en a un : l'écart était d'une heure.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
+- Exige `phil/open-badges-bundle` 0.1.11-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont
+  plus acceptées.
 
 ## 0.3.6-alpha - 2026-12-18
 

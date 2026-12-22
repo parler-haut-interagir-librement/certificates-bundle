@@ -6,6 +6,25 @@ All notable changes to `phil/certificates-bundle` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.7-alpha - 2026-12-22
+
+### Changed
+
+- A test holds the page of the register to its number of queries, so that no query is added for each row. The
+  development requirements take `phil/dev-tools`, whose `QueryBudget` counts them.
+
+### Fixed
+
+- The continuing education gathered up to now is counted to the second around a change of time, when the clock runs in a
+  timezone that has one: it was an hour off.
+
+### Security
+
+- Requires `twig/twig` 3.32.1: the security release of Twig of 2026-12-21 fixes the advisories on the earlier versions,
+  which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`, `CVE-2026-156285` and
+  `CVE-2026-156286`.
+- Requires `phil/open-badges-bundle` 0.1.11-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.3.6-alpha - 2026-12-18
 
 ### Security
