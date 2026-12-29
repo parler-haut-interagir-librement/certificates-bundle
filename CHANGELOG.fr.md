@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=669a34650955e3fb0f78c7c4f6418df2dc525da6caddfb5b0ba803a248824e4c -->
+<!-- phil-dev source-sha256=46ccabd094ededfee8a557018fe174c7eccc4064896ceecf8fc818b28c9384e9 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,19 @@
 Tous les changements notables de `phil/certificates-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.1-alpha - 2026-12-29
+
+### Modifié
+
+- Exige `phil/paged-media-bundle` 0.4, la version mineure publiée avec lui, et aucune plus ancienne.
+
+### Corrigé
+
+- Les pages n'ont plus de style écrit dans leur code, qu'une politique de sécurité du contenu stricte refusait : leur
+  apparence vient de `public/certificates.css`, que `assets:install` publie.
+- Les pages suivent le thème sombre de la personne, et une longue adresse se coupe au lieu d'élargir une page de 320
+  pixels.
 
 ## 0.4.0-alpha - 2026-12-26
 
