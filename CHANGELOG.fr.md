@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=46ccabd094ededfee8a557018fe174c7eccc4064896ceecf8fc818b28c9384e9 -->
+<!-- phil-dev source-sha256=6d99714d9bbe2bc4769d89896d8d8bb88a0a7703694ae181e719c86c3edb801f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,27 @@
 Tous les changements notables de `phil/certificates-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2027-01-01
+
+**À la mise à niveau :** si l'application avait enregistré son propre exportateur ou effaceur sous le nom de module
+`certificates`, retirez-le : phil/privacy-bundle refuse deux modules du même nom.
+
+### Sécurité
+
+- Avec `phil/privacy-bundle` 0.6.4 ou plus récent, les certificats d'un membre et ses activités de formation continue
+  font partie de ses demandes d'accès et d'effacement ; ils manquaient aux deux, et un effacement déclaré fait laissait
+  en ligne la page publique d'un certificat avec le nom de son titulaire. L'effacement ferme les pages, vide les lignes
+  et supprime les activités. Voir [Données personnelles](doc/fr/courses-and-awarding.md#données-personnelles).
+
+### Ajouté
+
+- Le port `MemberRecords`, qui lit et efface tout ce qui est gardé sur un membre.
+
+### Corrigé
+
+- Un numéro de page trop grand pour un entier dans l'adresse, `?page=99999999999999999999`, se lit de nouveau comme la
+  page la plus lointaine : le Serializer de Symfony 8.2.3 le refuse, et la première page s'affichait.
 
 ## 0.4.1-alpha - 2026-12-29
 
